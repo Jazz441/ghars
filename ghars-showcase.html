@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ghars is a proposed bilingual gardening companion for Saudi Arabia. Explore the concept, features, data sources and interactive prototype.">
+  <title>Ghars | Grow with local knowledge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20291d;
+      --muted: #687363;
+      --green: #476238;
+      --green-dark: #304629;
+      --lime: #dce9c7;
+      --mint: #eaf2ed;
+      --cream: #f8f6ed;
+      --paper: #fffefa;
+      --line: #e2e7dc;
+      --shadow: 0 18px 50px rgba(42, 60, 35, .09);
+      font-family: "DM Sans", "Cairo", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .site-header { position: sticky; top: 0; z-index: 10; background: rgba(255,254,250,.9); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 13px; color: white; background: var(--green); font-family: Cairo, sans-serif; }
+    .nav-links { display: flex; gap: 24px; align-items: center; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--green); }
+    .actions { display: flex; align-items: center; gap: 10px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 17px; border: 1px solid var(--green); border-radius: 12px; background: var(--green); color: white; font-weight: 600; cursor: pointer; transition: transform .18s, background .18s; }
+    .button:hover { transform: translateY(-2px); background: var(--green-dark); }
+    .button.secondary { color: var(--green); background: transparent; }
+    .button.secondary:hover { background: var(--mint); }
+    .hero { overflow: hidden; padding: 88px 0 82px; background: radial-gradient(circle at 82% 30%, #e4edcf 0, transparent 29%), linear-gradient(125deg, #f3f7e9, #f7f6ed 65%, #eaf2ed); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 55px; align-items: center; }
+    .eyebrow { color: var(--green); font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 680px; margin: 12px 0 18px; font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.04; letter-spacing: -.055em; }
+    h2 { margin-bottom: 12px; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.15; letter-spacing: -.035em; }
+    h3 { margin-bottom: 8px; font-size: 1.08rem; }
+    .lead { max-width: 600px; color: #53604e; font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .hero-art { position: relative; min-height: 350px; display: grid; place-items: center; }
+    .sun { position: absolute; width: 275px; height: 275px; border-radius: 50%; background: #e0eacb; }
+    .plant-card { position: relative; width: min(330px, 90%); padding: 24px; border: 1px solid #fff; border-radius: 28px; background: rgba(255,255,255,.78); box-shadow: var(--shadow); transform: rotate(3deg); }
+    .plant-emoji { display: grid; place-items: center; height: 185px; border-radius: 20px; background: linear-gradient(145deg, #eaf2dc, #d7e7d7); font-size: 7rem; }
+    .plant-card strong { display: block; margin-top: 16px; font-size: 1.15rem; }
+    .plant-card small { color: var(--muted); }
+    section.content-section { padding: 82px 0; }
+    .section-intro { max-width: 650px; margin-bottom: 34px; }
+    .section-intro p { color: var(--muted); }
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .feature, .info-card { padding: 23px; border: 1px solid var(--line); border-radius: 18px; background: white; }
+    .feature-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 14px; background: var(--mint); font-size: 1.3rem; }
+    .feature p, .info-card p { margin-bottom: 0; color: var(--muted); font-size: .93rem; }
+    .soft { background: var(--cream); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .info-card { padding: 28px; }
+    .info-card.problem { background: #f3f6eb; }
+    .info-card.solution { background: #edf4f0; }
+    .demo-wrap { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 60px; }
+    .demo-copy p { color: var(--muted); }
+    .screen-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 24px; }
+    .screen-link { padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; background: white; color: var(--green-dark); font-size: .88rem; text-align: start; cursor: pointer; }
+    .screen-link:hover { border-color: #a9bd91; background: #f7faF2; }
+    .device { width: min(100%, 390px); height: 720px; margin: auto; padding: 9px; border: 2px solid #263122; border-radius: 39px; background: #263122; box-shadow: 0 25px 70px #24321d26; }
+    .device iframe { width: 100%; height: 100%; border: 0; border-radius: 29px; background: #f7faf7; }
+    .data-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .data-card { padding: 21px; border-radius: 16px; background: white; border: 1px solid var(--line); }
+    .data-card strong { display: block; margin-bottom: 6px; }
+    .data-card span { color: var(--muted); font-size: .9rem; }
+    .note { margin-top: 22px; padding: 15px 18px; border-left: 3px solid #9db77d; border-radius: 0 10px 10px 0; background: #f1f5e9; color: #53604e; font-size: .9rem; }
+    [dir="rtl"] .note { border-left: 0; border-right: 3px solid #9db77d; border-radius: 10px 0 0 10px; }
+    .footer { padding: 35px 0; background: #263522; color: #e8efdf; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer small { color: #bdcbb4; }
+    @media (max-width: 850px) {
+      .nav-links { display: none; }
+      .hero-grid, .demo-wrap { grid-template-columns: 1fr; gap: 28px; }
+      .hero { padding: 62px 0; }
+      .hero-art { min-height: 280px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .demo-copy { text-align: center; }
+      .screen-links { text-align: start; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .actions .secondary { display: none; }
+      section.content-section { padding: 60px 0; }
+      .feature-grid, .split, .data-grid { grid-template-columns: 1fr; }
+      .device { height: 650px; }
+      .screen-links { grid-template-columns: 1fr 1fr; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top"><span class="brand-mark">غ</span><span>Ghars <span lang="ar">غرس</span></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about" data-en="About" data-ar="عن المشروع">About</a>
+        <a href="#features" data-en="Features" data-ar="المميزات">Features</a>
+        <a href="#demo" data-en="Prototype" data-ar="النموذج">Prototype</a>
+        <a href="#data" data-en="Data & technology" data-ar="البيانات والتقنية">Data & technology</a>
+      </nav>
+      <div class="actions">
+        <button class="button secondary" id="languageToggle" type="button">العربية</button>
+        <a class="button" href="ghars-app-demo.html" data-en="Open prototype" data-ar="افتح النموذج">Open prototype</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-en="A growing companion for Saudi Arabia" data-ar="رفيقك للزراعة في السعودية">A growing companion for Saudi Arabia</div>
+          <h1 data-en="Grow what suits where you live." data-ar="ازرع ما يناسب المكان الذي تعيش فيه.">Grow what suits where you live.</h1>
+          <p class="lead" data-en="Ghars is a proposed bilingual Android app that brings local planting guidance, crop schedules, nearby resources and a gardening community into one place." data-ar="غرس تطبيق أندرويد ثنائي اللغة مقترح يجمع الإرشادات الزراعية المحلية ومواعيد زراعة المحاصيل والموارد القريبة ومجتمعًا للمهتمين بالزراعة في مكان واحد.">Ghars is a proposed bilingual Android app that brings local planting guidance, crop schedules, nearby resources and a gardening community into one place.</p>
+          <div class="hero-actions">
+            <a class="button" href="#demo" data-en="Explore the prototype" data-ar="استكشف النموذج">Explore the prototype</a>
+            <a class="button secondary" href="#about" data-en="Discover the project" data-ar="تعرّف على المشروع">Discover the project</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="plant-card">
+            <div class="plant-emoji">🪴</div>
+            <strong data-en="A little greener, every day." data-ar="مساحة أكثر خضرة كل يوم.">A little greener, every day.</strong>
+            <small data-en="Local knowledge · Practical tools · Community" data-ar="معرفة محلية · أدوات عملية · مجتمع">Local knowledge · Practical tools · Community</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="about">
+      <div class="container">
+        <div class="section-intro">
+          <div class="eyebrow" data-en="The idea" data-ar="الفكرة">The idea</div>
+          <h2 data-en="Make local growing knowledge easier to reach." data-ar="نجعل المعرفة الزراعية المحلية أقرب للجميع.">Make local growing knowledge easier to reach.</h2>
+          <p data-en="Reliable local planting advice, nurseries, events and communities are scattered. Ghars proposes a single starting point for people who want to grow plants at home or on a small scale." data-ar="المعلومات الزراعية المحلية الموثوقة والمشاتل والفعاليات والمجتمعات متفرقة. يقترح غرس نقطة بداية واحدة لمن يرغبون في الزراعة المنزلية أو على نطاق صغير.">Reliable local planting advice, nurseries, events and communities are scattered. Ghars proposes a single starting point for people who want to grow plants at home or on a small scale.</p>
+        </div>
+        <div class="split">
+          <article class="info-card problem">
+            <div class="eyebrow" data-en="The problem" data-ar="المشكلة">The problem</div>
+            <h3 data-en="Information is spread out." data-ar="المعلومات متفرقة.">Information is spread out.</h3>
+            <p data-en="Growers may need to look in several places for planting schedules, care advice, local suppliers and events." data-ar="قد يحتاج المهتمون بالزراعة إلى البحث في مصادر متعددة عن مواعيد الزراعة وإرشادات العناية والموردين والفعاليات المحلية.">Growers may need to look in several places for planting schedules, care advice, local suppliers and events.</p>
+          </article>
+          <article class="info-card solution">
+            <div class="eyebrow" data-en="The solution" data-ar="الحل">The solution</div>
+            <h3 data-en="A connected gardening experience." data-ar="تجربة زراعية مترابطة.">A connected gardening experience.</h3>
+            <p data-en="Crop schedules, a map, events, community, rewards and an AI advisor limited to expert-verified content." data-ar="مواعيد المحاصيل وخريطة وفعاليات ومجتمع ومكافآت ومستشار ذكي يقتصر على المحتوى الذي راجعه الخبراء.">Crop schedules, a map, events, community, rewards and an AI advisor limited to expert-verified content.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section soft" id="features">
+      <div class="container">
+        <div class="section-intro">
+          <div class="eyebrow" data-en="What Ghars brings together" data-ar="ماذا يجمع غرس؟">What Ghars brings together</div>
+          <h2 data-en="Useful tools for the whole growing journey." data-ar="أدوات مفيدة في رحلة الزراعة.">Useful tools for the whole growing journey.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon">🌱</div><h3 data-en="Crop calendar" data-ar="تقويم المحاصيل">Crop calendar</h3><p data-en="Explore sample seasonal guidance and crop details for the Eastern Province." data-ar="استكشف إرشادات موسمية تجريبية وتفاصيل المحاصيل للمنطقة الشرقية.">Explore sample seasonal guidance and crop details for the Eastern Province.</p></article>
+          <article class="feature"><div class="feature-icon">🧭</div><h3 data-en="Local map" data-ar="خريطة محلية">Local map</h3><p data-en="Find sample nurseries, garden supply stores and agricultural events." data-ar="اعثر على مشاتل ومتاجر مستلزمات زراعية وفعاليات تجريبية.">Find sample nurseries, garden supply stores and agricultural events.</p></article>
+          <article class="feature"><div class="feature-icon">✦</div><h3 data-en="Ask Ghars" data-ar="اسأل غرس">Ask Ghars</h3><p data-en="A proposed advisor designed to answer from expert-reviewed material." data-ar="مستشار مقترح للإجابة بالاعتماد على مواد راجعها خبراء.">A proposed advisor designed to answer from expert-reviewed material.</p></article>
+          <article class="feature"><div class="feature-icon">🤝</div><h3 data-en="Community" data-ar="المجتمع">Community</h3><p data-en="Share progress, ask questions and learn from other growers." data-ar="شارك تقدمك واطرح الأسئلة وتعلم من تجارب المهتمين بالزراعة.">Share progress, ask questions and learn from other growers.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="demo">
+      <div class="container demo-wrap">
+        <div class="demo-copy">
+          <div class="eyebrow" data-en="Try the concept" data-ar="جرّب الفكرة">Try the concept</div>
+          <h2 data-en="Explore the Ghars app screens." data-ar="استكشف شاشات تطبيق غرس.">Explore the Ghars app screens.</h2>
+          <p data-en="Choose a screen below or use the navigation inside the phone. The prototype uses sample content and is not connected to live services." data-ar="اختر شاشة أدناه أو استخدم التنقل داخل الهاتف. يستخدم النموذج محتوى تجريبيًا ولا يتصل بخدمات فعلية.">Choose a screen below or use the navigation inside the phone. The prototype uses sample content and is not connected to live services.</p>
+          <div class="screen-links" id="screenLinks" aria-label="Prototype screens"></div>
+          <div class="note" data-en="Demo only: do not enter real personal information. Some buttons show prototype feedback rather than saving data." data-ar="للتجربة فقط: لا تدخل معلومات شخصية حقيقية. بعض الأزرار تعرض استجابة تجريبية بدلًا من حفظ البيانات.">Demo only: do not enter real personal information. Some buttons show prototype feedback rather than saving data.</div>
+        </div>
+        <div class="device"><iframe id="appFrame" src="ghars-app-demo.html" title="Interactive Ghars app prototype"></iframe></div>
+      </div>
+    </section>
+
+    <section class="content-section soft" id="data">
+      <div class="container">
+        <div class="section-intro">
+          <div class="eyebrow" data-en="Proposed data & technology" data-ar="البيانات والتقنيات المقترحة">Proposed data & technology</div>
+          <h2 data-en="Built around established sources." data-ar="يعتمد على مصادر وتقنيات معروفة.">Built around established sources.</h2>
+          <p data-en="These are proposed integrations and technologies, not live connections in the current demonstration." data-ar="هذه مصادر وتقنيات مقترحة وليست اتصالات فعلية في العرض الحالي.">These are proposed integrations and technologies, not live connections in the current demonstration.</p>
+        </div>
+        <div class="data-grid">
+          <article class="data-card"><strong>MEWA</strong><span data-en="Crop calendars and agricultural guidance." data-ar="تقاويم المحاصيل والإرشادات الزراعية.">Crop calendars and agricultural guidance.</span></article>
+          <article class="data-card"><strong>NASA POWER</strong><span data-en="Weather and climate data." data-ar="بيانات الطقس والمناخ.">Weather and climate data.</span></article>
+          <article class="data-card"><strong>GBIF</strong><span data-en="Biodiversity and species occurrence data." data-ar="بيانات التنوع الحيوي وانتشار الأنواع.">Biodiversity and species occurrence data.</span></article>
+          <article class="data-card"><strong>OpenStreetMap</strong><span data-en="Map data for nearby places and services." data-ar="بيانات الخرائط للأماكن والخدمات القريبة.">Map data for nearby places and services.</span></article>
+          <article class="data-card"><strong>RAG</strong><span data-en="Retrieval-augmented generation for expert-reviewed answers." data-ar="التوليد المعزز بالاسترجاع للإجابة من محتوى راجعه الخبراء.">Retrieval-augmented generation for expert-reviewed answers.</span></article>
+          <article class="data-card"><strong>Flutter</strong><span data-en="Proposed Android application framework." data-ar="إطار العمل المقترح لتطبيق أندرويد.">Proposed Android application framework.</span></article>
+        </div>
+        <p style="margin-top:20px"><a class="button secondary" href="ghars-data-reference.html" data-en="View complete sample-data reference" data-ar="عرض مرجع البيانات التجريبية الكامل">View complete sample-data reference</a></p>
+        <div class="note" data-en="Project status: proposed academic project. The app is not built yet; the screens are a clickable concept prototype with illustrative sample data." data-ar="حالة المشروع: مشروع أكاديمي مقترح. لم يُبنَ التطبيق بعد؛ الشاشات نموذج تصوري قابل للتجربة ببيانات توضيحية.">Project status: proposed academic project. The app is not built yet; the screens are a clickable concept prototype with illustrative sample data.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div><strong>🌱 Ghars غرس</strong><br><small data-en="Grow what suits where you live." data-ar="ازرع ما يناسب منطقتك.">Grow what suits where you live.</small></div>
+      <small data-en="Group 5 · Computer Information Systems · Imam Abdulrahman Bin Faisal University" data-ar="المجموعة 5 · نظم المعلومات الحاسوبية · جامعة الإمام عبدالرحمن بن فيصل">Group 5 · Computer Information Systems · Imam Abdulrahman Bin Faisal University</small>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    const screenNames = [
+      ["index", "Home", "الرئيسية"],
+      ["login", "Sign in", "تسجيل الدخول"],
+      ["signup", "Sign up", "حساب جديد"],
+      ["crops", "Crops", "المحاصيل"],
+      ["crop-detail", "Crop details", "تفاصيل المحصول"],
+      ["ask", "Ask Ghars", "اسأل غرس"],
+      ["map", "Map", "الخريطة"],
+      ["community", "Community", "المجتمع"],
+      ["thread", "Thread", "موضوع"],
+      ["new-post", "New post", "منشور جديد"],
+      ["garden", "My Garden", "حديقتي"],
+      ["log", "Log activity", "تسجيل نشاط"],
+      ["settings", "Settings", "الإعدادات"],
+      ["profile", "Profile", "الملف الشخصي"],
+      ["privacy", "Privacy", "الخصوصية"],
+      ["admin", "Admin", "الإدارة"]
+    ];
+
+    const frame = document.getElementById("appFrame");
+    const links = document.getElementById("screenLinks");
+    let language = "en";
+
+    function openScreen(page) {
+      frame.src = `ghars-app-demo.html?page=${encodeURIComponent(page)}`;
+    }
+
+    function renderScreenLinks() {
+      links.replaceChildren();
+      screenNames.forEach(([page, english, arabic]) => {
+        const button = document.createElement("button");
+        button.className = "screen-link";
+        button.type = "button";
+        button.textContent = language === "ar" ? arabic : english;
+        button.addEventListener("click", () => openScreen(page));
+        links.append(button);
+      });
+    }
+
+    function setLanguage(nextLanguage) {
+      language = nextLanguage;
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-en][data-ar]").forEach(element => {
+        element.textContent = element.dataset[language];
+      });
+      document.getElementById("languageToggle").textContent = language === "ar" ? "English" : "العربية";
+      renderScreenLinks();
+    }
+
+    document.getElementById("languageToggle").addEventListener("click", () => {
+      setLanguage(language === "en" ? "ar" : "en");
+    });
+
+    renderScreenLinks();
+  </script>
+</body>
+</html>

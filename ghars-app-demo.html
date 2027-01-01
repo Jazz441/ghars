@@ -1,0 +1,1670 @@
+<!doctype html>
+<!--
+  GHARS SHOWCASE: HOW TO EDIT
+  Open in a code editor, change, save, then reopen in a browser.
+  1. Showcase text ....... search "data-en" (English) and "data-ar" (Arabic)
+  2. Screens ............. search "SCREEN:" followed by the page name
+  3. Screen button names . search "const N="
+  4. App design .......... search "APP STYLES"
+  5. Shared app words .... search "APP SCRIPT"
+--><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ghars غرس</title>
+<meta name="claude:search" content="Ghars is a bilingual showcase of a proposed Saudi gardening app. Visitors read about the project and click through sixteen sample screens inside a phone frame.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== SHOWCASE COLOURS AND LAYOUT ===== */
+:root{--bg:#fff;--a:#F1F7E8;--b:#EAF3F1;--c:#FAF6EA;--ink:#1E2418;--head:#556837;--line:#cfdcbd}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171c13;--a:#222b19;--b:#1a2825;--c:#2a271a;--ink:#F7FAF7;--head:#b9d584;--line:#45533a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#171c13;--a:#222b19;--b:#1a2825;--c:#2a271a;--ink:#F7FAF7;--head:#b9d584;--line:#45533a;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,Cairo,sans-serif}[dir=rtl] body{font-family:Cairo,sans-serif}
+section{padding:40px 20px;border-bottom:1px solid var(--line)}.in{max-width:900px;margin:auto}
+h1,h2,h3{color:var(--head);line-height:1.3;margin:0 0 10px}h1{font-size:clamp(2.2rem,8vw,3.8rem)}h2{font-size:1.6rem}p{margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.box{background:var(--bg);border-radius:16px;padding:18px}
+button{font:inherit;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--head);background:var(--bg);color:var(--head);cursor:pointer}
+button[aria-current=true]{background:#556837;color:#fff}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.phone{width:min(380px,100%);height:760px;margin:20px auto 0;border:8px solid #1E2418;border-radius:40px;overflow:hidden;background:#F7FAF7}
+iframe{width:100%;height:100%;border:0;display:block}
+</style></head><body>
+<section style="background:var(--a)"><div class="in"><button id="lang" style="float:inline-end"></button><p><strong>🌱 Ghars غرس</strong></p><h1 data-en="Grow what suits where you live" data-ar="ازرع ما يناسب منطقتك">Grow what suits where you live</h1><p data-en="Ghars is a proposed bilingual Android app for home gardeners and small growers in Saudi Arabia." data-ar="غرس تطبيق أندرويد ثنائي اللغة مقترح لهواة الزراعة وصغار المزارعين في السعودية.">Ghars is a proposed bilingual Android app for home gardeners and small growers in Saudi Arabia.</p></div></section>
+
+<section style="background:var(--bg)"><div class="in"><h2 data-en="About the project" data-ar="عن المشروع">About the project</h2><div class="grid">
+<div class="box" style="background:var(--a)"><h3 data-en="The problem" data-ar="المشكلة">The problem</h3><p data-en="Reliable local planting advice, nurseries, events and communities are scattered." data-ar="المعلومات الزراعية المحلية الموثوقة والمشاتل والفعاليات والمجتمعات متفرقة.">Reliable local planting advice, nurseries, events and communities are scattered.</p></div>
+<div class="box" style="background:var(--b)"><h3 data-en="The solution" data-ar="الحل">The solution</h3><p data-en="One place for crop schedules, a map, events, community, rewards and an AI advisor limited to expert-verified content." data-ar="مكان واحد للمواعيد الزراعية والخريطة والفعاليات والمجتمع والمكافآت ومستشار ذكي يعتمد على محتوى موثّق من الخبراء.">One place for crop schedules, a map, events, community, rewards and an AI advisor limited to expert-verified content.</p></div>
+<div class="box" style="background:var(--c)"><h3 data-en="Why it matters" data-ar="الأهمية">Why it matters</h3><p data-en="It supports home greening in line with Saudi Vision 2030 and the Saudi Green Initiative." data-ar="يدعم التشجير المنزلي انسجامًا مع رؤية 2030 ومبادرة السعودية الخضراء.">It supports home greening in line with Saudi Vision 2030 and the Saudi Green Initiative.</p></div>
+<div class="box" style="background:var(--a)"><h3 data-en="How it would be built" data-ar="البنية المقترحة">How it would be built</h3><p data-en="Flutter, with MEWA calendars, NASA POWER, GBIF, OpenStreetMap and RAG. The app is not built yet." data-ar="Flutter مع تقاويم وزارة البيئة وNASA POWER وGBIF وOpenStreetMap وRAG. لم يُبنَ التطبيق بعد.">Flutter, with MEWA calendars, NASA POWER, GBIF, OpenStreetMap and RAG. The app is not built yet.</p></div></div></div></section>
+
+<section style="background:var(--b)"><div class="in"><h2 data-en="Try the app" data-ar="جرّب التطبيق">Try the app</h2><p data-en="Sample data only. Don't enter real details. Pick a screen or tap inside the phone." data-ar="بيانات تجريبية فقط. لا تُدخل بيانات حقيقية. اختر شاشة أو اضغط داخل الهاتف.">Sample data only. Don't enter real details. Pick a screen or tap inside the phone.</p><p id="nojs"><strong>To use the phone screens, open this file in Chrome, Safari or Edge. A file preview cannot run them.</strong></p><div class="chips" id="chips"></div><div class="phone"><iframe id="f" title="Ghars prototype"></iframe></div></div></section>
+
+<section style="background:var(--c)"><div class="in"><h2 data-en="About us" data-ar="من نحن">About us</h2><p data-en="Group 5, Computer Information Systems, Imam Abdulrahman Bin Faisal University" data-ar="المجموعة 5، نظم معلومات حاسوبية، جامعة الإمام عبدالرحمن بن فيصل">Group 5, Computer Information Systems, Imam Abdulrahman Bin Faisal University</p></div></section>
+
+
+<!-- ==================== SCREEN: admin.html ==================== -->
+<template data-page="admin.html">
+<script>
+  shell('settings', `${head(t('admin'),'Admin workspace · review and moderation')}<div class="notice">Demo admin view. Real access control and server-side authorization must be implemented before deployment.</div>
+<div class="grid three" style="margin-top:16px">
+<div class="card">
+<div class="metric">08</div>
+<div class="metric-label">Experts awaiting verification</div></div>
+<div class="card">
+<div class="metric">12</div>
+<div class="metric-label">Posts reported</div></div>
+<div class="card">
+<div class="metric">05</div>
+<div class="metric-label">Listings awaiting approval</div></div></div>
+<section class="card" style="margin-top:16px">
+<h2>${t('experts')} · ${t('pending')}</h2>
+<table class="table">
+<thead>
+<tr><th>Name</th><th>Specialty</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>
+<tr><td>Sample Expert A</td><td>Horticulture</td><td><span class="pill warn">Pending</span></td><td><button class="small" onclick="toast('Expert approved in prototype')">${t('approve')}</button> <button class="small secondary" onclick="toast('Request rejected')">${t('reject')}</button></td></tr>
+<tr><td>Sample Expert B</td><td>Soil science</td><td><span class="pill warn">Pending</span></td><td><button class="small" onclick="toast('Expert approved in prototype')">${t('approve')}</button> <button class="small secondary" onclick="toast('Request rejected')">${t('reject')}</button></td></tr></tbody></table></section>
+<section class="card" style="margin-top:16px">
+<h2>Reported community content</h2>
+<table class="table">
+<thead>
+<tr><th>Content</th><th>Reason</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>Plant care discussion</td><td>Misleading advice</td><td><button class="small" onclick="toast('Report reviewed')">Review</button></td></tr>
+<tr><td>Garden progress post</td><td>Spam</td><td><button class="small" onclick="toast('Report reviewed')">Review</button></td></tr></tbody></table></section>
+<section class="card" style="margin-top:16px">
+<h2>${t('listings')} · ${t('pending')}</h2>
+<table class="table">
+<thead>
+<tr><th>Listing</th><th>Type</th><th>Area</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>Green Valley Nursery</td><td>Nursery</td><td>Dammam</td><td><button class="small" onclick="toast('Listing approved')">${t('approve')}</button></td></tr>
+<tr><td>Organic gardening day</td><td>Event</td><td>Khobar</td><td><button class="small" onclick="toast('Event approved')">${t('approve')}</button></td></tr></tbody></table></section>
+<section class="card" style="margin-top:16px">
+<h2>${t('users')}</h2>
+<p class="muted">Search and manage user accounts.</p>
+<div class="field"><input placeholder="Search users by name or email"></div><button class="secondary" onclick="toast('Search is a prototype')">Search</button></section>`);
+</script>
+</template>
+
+<!-- ==================== SCREEN: ask.html ==================== -->
+<template data-page="ask.html">
+<script>
+  shell('ask', `${head(t('ask'),'Your bilingual planting and plant-care assistant')}<div class="notice">✦ ${t('help')}</div>
+<section class="card" style="margin-top:16px">
+<div class="chat" id="chat">
+<div class="bubble bot">Hello! I can help with planting and plant care using our expert-reviewed knowledge base. What would you like to know?<div class="source">✓ Verified · Knowledge base</div></div>
+<div class="bubble user">How can I care for a new seedling?</div>
+<div class="bubble bot">I can look for guidance in the approved knowledge base. Please choose the crop and region so the advice is relevant.<div class="source">Source: Expert-verified crop care guide</div></div></div>
+<form class="chat-compose" onsubmit="return sendQuestion(event)"><input id="question" placeholder="${t('placeholder')}" required><button>${t('send')} ↑</button></form></section>
+<div class="card" style="margin-top:14px">
+<h3>Suggested topics</h3>
+<div class="grid three"><button class="secondary" onclick="ask('When should I water my plants?')">💧 Watering</button><button class="secondary" onclick="ask('How do I prepare soil?')">🌱 Soil preparation</button><button class="secondary" onclick="ask('How can I identify pests?')">🍃 Plant health</button></div></div>`);
+
+  function ask(q) {
+    document.getElementById('question').value = q;
+    document.getElementById('question').focus()
+  }
+
+  function sendQuestion(e) {
+    e.preventDefault();
+    let q = document.getElementById('question'),
+      chat = document.getElementById('chat');
+    chat.insertAdjacentHTML('beforeend', `<div class="bubble user">${q.value.replace(/[<>]/g,'')}</div>
+<div class="bubble bot">${t('unknown')}<div style="margin-top:10px"><a class="btn secondary small" href="community.html">${t('communityAsk')} →</a></div></div>`);
+    q.value = '';
+    return false
+  }
+</script>
+</template>
+
+<!-- ==================== SCREEN: community.html ==================== -->
+<template data-page="community.html">
+<script>
+  shell('community', `${head(t('community'),'Share knowledge and learn from the Ghars community','<a class="btn small" href="new-post.html">＋ '+t('post')+'</a>')}<div class="grid two">
+<section class="card">
+<h2>Popular topics</h2>
+<p>🌱 Starting a home garden <span class="muted small">· 24 discussions</span></p>
+<div class="divider"></div>
+<p>💧 Watering in hot weather <span class="muted small">· 18 discussions</span></p>
+<div class="divider"></div>
+<p>🍃 Identifying plant issues <span class="muted small">· 12 discussions</span></p></section>
+<section class="card">
+<h2>Community guidelines</h2>
+<p class="muted">Be kind, share useful context, and distinguish personal experience from verified guidance.</p><span class="pill">Expert-reviewed advice is labelled</span></section></div>
+<div class="page-head">
+<h2>Recent discussions</h2><span class="muted small">Latest activity</span></div>
+<a class="thread" href="thread.html">
+<div class="card-row"><b>How often should I water basil?</b><span class="pill info">12 replies</span></div>
+<p class="muted small">By Amal · Home gardening · 2 hours ago</p>
+<p>My basil is growing indoors. Looking for advice about a watering routine.</p></a>
+<a class="thread" href="thread.html">
+<div class="card-row"><b>Preparing soil for the season</b><span class="pill">8 replies</span></div>
+<p class="muted small">By Faisal · Soil & compost · Yesterday</p>
+<p>What are your go-to ways to prepare soil before planting?</p></a>
+<a class="thread" href="thread.html">
+<div class="card-row"><b>Share your garden progress</b><span class="pill">5 replies</span></div>
+<p class="muted small">By Noura · Garden journal · Yesterday</p>
+<p>A small update from my balcony garden this week.</p></a>`);
+</script>
+</template>
+
+<!-- ==================== SCREEN: crop-detail.html ==================== -->
+<template data-page="crop-detail.html">
+<script>
+  let crop = new URLSearchParams(window.QUERY).get('crop') || 'tomato';
+  let data = {
+    tomato: ['Tomato', '🍅', 'Seedlings', 'Autumn', 'Full sun', 'Keep soil evenly moist; avoid waterlogging.'],
+    okra: ['Okra', '🥬', 'Seeds', 'Spring', 'Full sun', 'Use well-drained soil and monitor plant growth.'],
+    mint: ['Mint', '🌿', 'Seedlings', 'All year', 'Partial sun', 'Keep the soil moist and provide room for spreading.'],
+    fig: ['Fig', '🫒', 'Sapling', 'Winter', 'Full sun', 'Choose a sunny location and well-drained soil.']
+  };
+  data.onion = ['Onion', '🧅', 'Seeds', 'Autumn', 'Full sun', 'Use loose, well-drained soil.'];
+  data.strawberry = ['Strawberry', '🍓', 'Seedlings', 'Winter', 'Full sun', 'Keep soil moist and fruit off wet ground.'];
+  let d = data[crop] || data.tomato;
+  shell('crops', `${head(d[0]+' '+d[1],'Seasonal growing guide · Eastern Province','<a class="btn ghost small" href="crops.html">← Back to crops</a>')}<div class="grid two">
+<section class="card">
+<div class="crop-art" style="height:220px;font-size:90px">${d[1]}</div><span class="pill">✓ ${t('verified')}</span>
+<h2 style="margin-top:14px">Growing overview</h2>
+<p class="muted">A regional sample schedule. Confirm local conditions and consult an expert for crop-specific decisions.</p>
+<div class="divider"></div>
+<div class="card-row"><b>Planting method</b><span>${d[2]}</span></div>
+<div class="divider"></div>
+<div class="card-row"><b>Suggested season</b><span>${d[3]}</span></div>
+<div class="divider"></div>
+<div class="card-row"><b>Sunlight</b><span>${d[4]}</span></div>
+<div class="divider"></div><b>Care note</b>
+<p>${d[5]}</p></section>
+<section class="card">
+<h2>12-month schedule</h2>
+<p class="muted small">Illustrative months · final schedule should be supplied by MEWA calendar data.</p>
+<div class="legend"><span>Planting</span><span style="color:#556837">Harvest</span></div>
+<div class="calendar">${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].map((m,i)=>`<div class="month ${[2,3,4].includes(i)?'plant':[6,7].includes(i)?'harvest':''}">${m}</div>`).join('')}</div>
+<div class="divider"></div>
+<h3>Data & review</h3>
+<p class="muted small">Schedule source: MEWA crop calendar</p>
+<p class="muted small">Distribution source: GBIF</p>
+<p class="muted small">Review status: ✓ Verified by Certified Expert (demo label)</p><button onclick="toast('Added to your garden (prototype)')">＋ Add to My Garden</button></section></div>`);
+</script>
+</template>
+
+<!-- ==================== SCREEN: crops.html ==================== -->
+<template data-page="crops.html">
+<script>
+  const crops = [
+    ['Tomato', '🍅', 'Seedlings · Autumn', 'verified', 'tomato'],
+    ['Onion', '🧅', 'Seeds · Autumn', 'verified', ''],
+    ['Strawberry', '🍓', 'Seedlings · Winter', 'review', 'fig'],
+    ['Okra', '🥬', 'Seeds · Spring', 'verified', ''],
+    ['Mint', '🌿', 'Seedlings · All year', 'review', 'mint'],
+    ['Fig', '🫒', 'Sapling · Winter', 'verified', 'fig']
+  ];
+  const cards = crops.map(c => `<a class="card" href="crop-detail.html?crop=${c[0].toLowerCase()}">
+<div class="crop-art ${c[4]}">${c[1]}</div>
+<div class="card-row">
+<h3>${c[0]}</h3><span class="pill ${c[3]==='review'?'warn':''}">${c[3]==='verified'?'✓ '+t('verified'):'◷ '+t('review')}</span></div>
+<p class="muted small">${c[2]}</p>
+<div class="calendar">${['J','F','M','A','M','J','J','A','S','O','N','D'].map((m,i)=>`<div class="month ${[2,3,4].includes(i)?'plant':''}">${m}</div>`).join('')}</div>
+<div class="legend"><span>Planting period</span></div></a>`).join('');
+  shell('crops', `${head(t('calendar'),'Region: Eastern Province · Season: Autumn','<button class="secondary small" onclick="toast(&quot;Filters opened&quot;)">⚙ Filters</button>')}<div class="notice">Crop schedules are based on MEWA crop calendars and reviewed by Certified Experts. Weather data: NASA POWER. Recorded distribution: GBIF.</div>
+<div class="grid two" style="margin-top:16px">${cards}</div>`);
+</script>
+</template>
+
+<!-- ==================== SCREEN: garden.html ==================== -->
+<template data-page="garden.html">
+<script>
+  shell('garden', `${head(t('gardenTitle'),'Your garden journey, one day at a time','<button onclick="logActivity()">＋ '+t('log')+'</button>')}<section class="card">
+<div class="card-row">
+<div>
+<div class="metric">🔥 7 days</div>
+<p class="muted small">Current streak · Keep it growing</p></div><button class="secondary small" onclick="toast('Recovery day used in prototype')">${t('recover')}</button></div>
+<div class="week" style="margin-top:16px">${[['M','✓','done'],['T','✓','done'],['W','✓','done'],['T','R','recovered'],['F','✓','done'],['S','✓','done'],['S','○','']].map(d=>`<div class="day ${d[2]}"><b>${d[1]}</b>
+<div>${d[0]}</div></div>`).join('')}</div>
+<p class="muted small">R = recovered day</p></section>
+<section class="card" style="margin-top:16px">
+<div class="card-row">
+<h2>${t('progress')}</h2><b>8 / 10 days</b></div>
+<div class="bar"><span style="width:80%"></span></div>
+<p class="muted small">Next badge: Green Thumb 🌱</p></section>
+<div class="page-head">
+<h2>${t('badges')}</h2><a href="#" class="small" onclick="toast('All badges shown')">See all →</a></div>
+<div class="grid three">
+<div class="card">
+<div class="badge-icon">🌱</div><b>First Sprout</b>
+<p class="muted small">Earned · 3-day streak</p></div>
+<div class="card">
+<div class="badge-icon">🏅</div><b>Week Keeper</b>
+<p class="muted small">Earned · 7-day streak</p></div>
+<div class="card">
+<div class="badge-icon locked">🔒</div><b>Green Thumb</b>
+<p class="muted small">Locked · 10-day streak</p></div></div>
+<div class="page-head">
+<h2>Recent progress posts</h2><a href="new-post.html" class="btn secondary small">＋ ${t('post')}</a></div>
+<div class="thread">
+<div class="card-row"><b>🍅 Tomato seedlings week 2</b><span class="pill">Private</span></div>
+<p class="muted small">Yesterday · Added a new progress note.</p></div>`);
+</script>
+</template>
+
+<!-- ==================== SCREEN: index.html ==================== -->
+<template data-page="index.html">
+<script>
+  const content = `<section class="hero">
+<div>
+<div class="eyebrow" style="color:#d5e6b9">YOUR GROWING COMPANION</div>
+<h1>${t('good')}, Noura 🌱</h1>
+<p>${t('welcome')} Discover what to plant, check your local weather, and keep your garden growing.</p><a class="btn" href="crops.html">${t('plant')} →</a></div>
+<div class="hero-art">🌴</div></section>
+<div class="grid three" style="margin-top:18px">
+<section class="card weather">
+<div>
+<h3>${t('weather')}</h3>
+<div class="weather-temp">31°C ☀️</div>
+<div class="muted small">Humidity 64% · Rain 0 mm</div>
+<div class="small muted">Source: NASA POWER · Updated 8:00 AM</div></div><span class="pill">Eastern Province</span></section>
+<section class="card">
+<div class="card-row">
+<h3>${t('streak')}</h3><span style="font-size:26px">🔥</span></div>
+<div class="metric">7 days</div>
+<div class="muted small">1 recovery day available this week</div>
+<div class="bar" style="margin-top:14px"><span style="width:70%"></span></div></section>
+<section class="card">
+<h3>${t('event')}</h3>
+<div style="font-size:28px">🌿</div><b>Organic farming workshop</b>
+<p class="muted small">Thu · 4:00 PM · Dammam</p><a class="btn secondary small" href="map.html">Explore nearby</a></section></div>
+<div class="page-head">
+<div>
+<h2>${t('plant')}</h2><span class="muted small">Seasonal recommendations for your region</span></div><a class="btn ghost small" href="crops.html">${t('see')} →</a></div>
+<div class="grid three">
+<a class="card" href="crop-detail.html?crop=tomato">
+<div class="crop-art tomato">🍅</div>
+<h3>Tomato</h3>
+<p class="muted small">Seedlings · Autumn</p><span class="pill">✓ ${t('verified')}</span></a>
+<a class="card" href="crop-detail.html?crop=okra">
+<div class="crop-art">🥬</div>
+<h3>Okra</h3>
+<p class="muted small">Seeds · Spring</p><span class="pill">✓ ${t('verified')}</span></a>
+<a class="card" href="crop-detail.html?crop=mint">
+<div class="crop-art mint">🌿</div>
+<h3>Mint</h3>
+<p class="muted small">Seedlings · All year</p><span class="pill warn">◷ ${t('review')}</span></a></div>
+<div class="card" style="margin-top:18px">
+<div class="card-row">
+<div>
+<h2>Keep a garden journal</h2>
+<p class="muted">Record watering, planting, harvests and more.</p></div><button onclick="logActivity()">＋ ${t('log')}</button></div></div>`;
+  shell('home', content);
+  let f = document.createElement('button');
+  f.textContent = '＋ ' + t('log');
+  f.style = 'position:fixed;bottom:82px;right:24px;z-index:4;box-shadow:var(--shadow)';
+  f.onclick = logActivity;
+  document.body.append(f);
+</script>
+</template>
+
+<!-- ==================== SCREEN: log.html ==================== -->
+<template data-page="log.html">
+<script>
+  shell('garden', `${head(t('activity'),'Record what happened in your garden','<a class="btn ghost small" href="index.html">← Home</a>')}<section class="card" style="max-width:680px">
+<form onsubmit="return saveLog(event)">
+<div class="field"><label>${t('type')}</label><select><option>Watering</option><option>Planting</option><option>Harvest</option><option>Pruning</option><option>Fertilizing</option><option>Other</option></select></div>
+<div class="field"><label>Plant</label><select><option>Tomato</option><option>Mint</option><option>Okra</option><option>Fig</option><option>Other</option></select></div>
+<div class="field"><label>${t('date')}</label><input type="date" required></div>
+<div class="field"><label>${t('notes')}</label><textarea placeholder="What did you do today?"></textarea></div>
+<div class="field"><label>Visibility</label><select><option>Private (default)</option><option>Community</option></select><span class="muted small">Your activity starts as Private. You can change visibility before saving.</span></div>
+<div class="card-row"><a href="garden.html" class="btn ghost">${t('cancel')}</a><button>${t('done')}</button></div></form></section>`);
+
+  function saveLog(e) {
+    e.preventDefault();
+    toast('Activity saved privately in this prototype');
+    setTimeout(() => go('garden.html'), 800);
+    return false
+  }
+</script>
+</template>
+
+<!-- ==================== SCREEN: login.html ==================== -->
+<template data-page="login.html">
+<div class="wrap">
+  <section class="card form-card">
+    <div class="auth-brand">
+      <div class="brand"><span class="brand-mark">غ</span> Ghars</div>
+      <p class="muted">${t('loginPrompt')}</p>
+    </div>
+    <form onsubmit="return demoSubmit(event,'Signed in (prototype only)')">
+      <div class="field"><label>${t('email')}</label><input type="email" placeholder="name@example.com" required></div>
+      <div class="field"><label>${t('password')}</label><input type="password" placeholder="••••••••" required></div>
+      <div class="card-row"><label class="small"><input type="checkbox"> Remember me</label><a class="small" href="#" onclick="toast('Password reset is not connected yet')">${t('forgot')}</a></div><button style="width:100%;margin-top:18px">${t('signin')}</button>
+    </form>
+    <div class="divider"></div>
+    <p class="muted small" style="text-align:center">${t('noAccount')} <a href="signup.html" style="color:var(--olive);font-weight:700">${t('signup')}</a></p>
+    <div style="text-align:center"><button class="secondary small" onclick="setLang(lang()==='en'?'ar':'en')">عربي / English</button></div>
+  </section>
+</div>
+<script>
+  {
+    const w = document.querySelector('.wrap');
+    w.innerHTML = w.innerHTML.replace(/\$\{t\('(\w+)'\)\}/g, (m, k) => t(k))
+  }
+</script>
+<script>
+  document.documentElement.lang = lang();
+  document.body.dir = lang() === 'ar' ? 'rtl' : 'ltr';
+  document.querySelector('.auth-brand p').textContent = t('loginPrompt');
+  document.querySelectorAll('label')[0].textContent = t('email');
+  document.querySelectorAll('label')[1].textContent = t('password');
+  document.querySelector('button[type=submit],form button').textContent = t('signin');
+</script>
+</template>
+
+<!-- ==================== SCREEN: map.html ==================== -->
+<template data-page="map.html">
+<script>
+  shell('map', `${head(t('map'),'Discover nurseries, stores and agricultural events near you')}<div class="card">
+<div class="grid two">
+<div class="field"><label>${t('search')}</label><input placeholder="Search nurseries, stores, events…"></div>
+<div class="field"><label>${t('radius')}</label><select><option>5 km</option><option>10 km</option><option>20 km</option><option>30 km</option><option>50 km</option></select></div></div>
+<div class="card-row" style="justify-content:flex-start;flex-wrap:wrap"><button class="small" onclick="filterPins('all')">${t('all')}</button><button class="secondary small" onclick="filterPins('nursery')">${t('nursery')}</button><button class="secondary small" onclick="filterPins('store')">${t('store')}</button><button class="secondary small" onclick="filterPins('event')">${t('events')}</button></div></div>
+<div class="map-canvas" style="margin-top:16px"><span class="map-pin pin-nursery" data-kind="nursery">🌱 Al-Waha Plant Nursery</span><span class="map-pin pin-store" data-kind="store">▣ Garden Supply Store</span><span class="map-pin pin-event" data-kind="event">◆ Organic farming workshop</span><span class="map-pin pin-user" title="Approximate area">●</span></div>
+<div class="legend"><span>Nursery · circle</span><span style="color:#1F5F8B">■ Store · square</span><span style="color:#8A5A00">◆ Event · diamond</span></div>
+<p class="muted small">Your location is represented as an approximate area of about 1 km. Exact coordinates stay on your device and are not transmitted. Map data © OpenStreetMap contributors.</p>
+<div class="grid three">
+<section class="card">
+<h3>🌱 Al-Waha Plant Nursery</h3>
+<p class="muted small">Nursery · approx. 3.2 km</p><span class="pill">Verified listing</span></section>
+<section class="card">
+<h3>▣ Garden Supply Store</h3>
+<p class="muted small">Store · approx. 4.8 km</p><span class="pill">Verified listing</span></section>
+<section class="card">
+<h3>◆ Organic farming workshop</h3>
+<p class="muted small">Event · Thu, 4:00 PM</p><span class="pill info">Organizer verified</span></section></div>`);
+
+  function filterPins(k) {
+    document.querySelectorAll('.map-pin').forEach(p => p.style.display = k === 'all' || p.dataset.kind === k || p.classList.contains('pin-user') ? 'block' : 'none')
+  }
+</script>
+</template>
+
+<!-- ==================== SCREEN: new-post.html ==================== -->
+<template data-page="new-post.html">
+<script>
+  shell('community', `${head(t('post'),'Share a garden update with the community')}<section class="card" style="max-width:720px">
+<form onsubmit="return demoSubmit(event,'Post published in prototype')">
+<div class="field"><label>Title</label><input required placeholder="A little progress in my garden…"></div>
+<div class="field"><label>Post</label><textarea required placeholder="Share your progress, question or advice…"></textarea></div>
+<div class="field"><label>Visibility</label><select><option>Private</option><option>Community</option></select></div>
+<div class="field"><label>Add photo (optional)</label><input type="file" accept="image/*"></div><button>${t('submit')}</button></form></section>`);
+</script>
+</template>
+
+<!-- ==================== SCREEN: privacy.html ==================== -->
+<template data-page="privacy.html">
+<script>
+  shell('settings', `${head(t('privacyTitle'),'Choose what other people can see and manage your data')}<section class="card">
+<h2>Who can see my information?</h2>${[['profile','Profile details','Private · only you'],['posts','Garden progress posts','Public · visible to community'],['area','Approximate area','Private · only you']].map(([k,a,b],i)=>`<div class="card-row" style="padding:13px 0;border-bottom:1px solid var(--line)">
+<div><b>${t(k)}</b>
+<div class="muted small">${b}</div></div><input class="toggle" type="checkbox" ${i===1?'checked':''} aria-label="${a} visibility"></div>`).join('')}<div class="notice" style="margin-top:16px">Location obfuscation runs on your device. Your exact coordinates never leave your phone and are never stored or transmitted. You can also choose a province manually.</div></section>
+<section class="card" style="margin-top:16px">
+<h2>My data</h2>
+<div class="card-row">
+<div><b>View and correct my data</b>
+<p class="muted small">Review your profile and personal information.</p></div><button class="secondary small" onclick="go('profile.html')">Open</button></div>
+<div class="divider"></div>
+<div class="card-row">
+<div><b>Download a copy</b>
+<p class="muted small">Get a copy of your data.</p></div><button class="secondary small" onclick="toast('Data export is not connected yet')">Download</button></div>
+<div class="divider"></div>
+<div class="card-row">
+<div><b>Location</b>
+<p class="muted small">Approximate area only · change permission</p></div><button class="secondary small" onclick="toast('Device location settings are not connected')">Manage</button></div>
+<div class="divider"></div>
+<div class="card-row">
+<div><b class="danger">Delete my account</b>
+<p class="muted small">Request removal of your profile and data.</p></div><button class="secondary small danger" onclick="if(this.dataset.ok)toast('Request noted in prototype');else{this.dataset.ok=1;this.textContent='Tap again to confirm'}">Delete</button></div></section>
+<p class="muted small">${t('policy')}</p>`);
+</script>
+</template>
+
+<!-- ==================== SCREEN: profile.html ==================== -->
+<template data-page="profile.html">
+<script>
+  shell('settings', `${head('Profile details','Update your account information')}<section class="card" style="max-width:700px">
+<form onsubmit="return demoSubmit(event,'Profile updated in prototype')">
+<div class="field"><label>${t('name')}</label><input value="Noura Ahmed"></div>
+<div class="field"><label>${t('email')}</label><input type="email" value="noura@example.com"></div>
+<div class="field"><label>Region</label><select><option>Eastern Province</option><option>Riyadh</option><option>Makkah</option><option>Madinah</option></select></div>
+<div class="field"><label>About me</label><textarea placeholder="Tell the community about your garden…"></textarea></div><button>${t('save')}</button></form></section>`);
+</script>
+</template>
+
+<!-- ==================== SCREEN: settings.html ==================== -->
+<template data-page="settings.html">
+<script>
+  shell('settings', `${head(t('settingsTitle'),'Manage your Ghars experience')}<section class="card">
+<h2>Account</h2>
+<div class="card-row">
+<div><b>Noura Ahmed</b>
+<p class="muted small">noura@example.com</p></div><a href="profile.html" class="btn secondary small">Edit profile</a></div>
+<div class="divider"></div>
+<div class="card-row">
+<div><b>${t('language')}</b>
+<p class="muted small">Choose your preferred display language</p></div><select style="max-width:160px" onchange="setLang(this.value)"><option value="en">English</option><option value="ar">العربية</option></select></div>
+<div class="divider"></div>
+<div class="card-row">
+<div><b>Region</b>
+<p class="muted small">Eastern Province</p></div><button class="secondary small" onclick="toast('Region selector opened')">Change</button></div></section>
+<section class="card" style="margin-top:16px">
+<h2>Privacy & security</h2><a class="side-link" href="privacy.html">◈ ${t('privacy')} →</a><a class="side-link" href="login.html">⇥ ${t('logout')} →</a></section>`);
+  document.querySelector('select[onchange]').value = lang();
+</script>
+</template>
+
+<!-- ==================== SCREEN: signup.html ==================== -->
+<template data-page="signup.html">
+<div class="wrap">
+  <section class="card form-card">
+    <div class="auth-brand">
+      <div class="brand"><span class="brand-mark">غ</span> Ghars</div>
+      <h2>${t('create')}</h2>
+      <p class="muted">${t('welcome')}</p>
+    </div>
+    <form onsubmit="return demoSubmit(event,'Account created in prototype')">
+      <div class="field"><label>${t('name')}</label><input required placeholder="Noura"></div>
+      <div class="field"><label>${t('email')}</label><input type="email" required placeholder="name@example.com"></div>
+      <div class="field"><label>${t('password')}</label><input type="password" minlength="8" required></div>
+      <div class="field"><label>${t('regionPick')}</label><select>
+          <option>Eastern Province</option>
+          <option>Riyadh</option>
+          <option>Makkah</option>
+          <option>Madinah</option>
+          <option>Asir</option>
+          <option>Jazan</option>
+          <option>Tabuk</option>
+          <option>Other</option>
+        </select></div>
+      <div class="field"><label>${t('language')}</label><select onchange="setLang(this.value)">
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+        </select></div><label class="small"><input type="checkbox" required> I agree to the privacy policy.</label><button style="width:100%;margin-top:18px">${t('signup')}</button>
+    </form>
+    <div class="divider"></div>
+    <p class="muted small" style="text-align:center">${t('haveAccount')} <a href="login.html" style="color:var(--olive)"> ${t('signin')}</a></p>
+  </section>
+</div>
+<script>
+  {
+    const w = document.querySelector('.wrap');
+    w.innerHTML = w.innerHTML.replace(/\$\{t\('(\w+)'\)\}/g, (m, k) => t(k))
+  }
+</script>
+<script>
+  document.body.dir = lang() === 'ar' ? 'rtl' : 'ltr';
+  document.querySelector('select[onchange]').value = lang();
+</script>
+</template>
+
+<!-- ==================== SCREEN: thread.html ==================== -->
+<template data-page="thread.html">
+<script>
+  shell('community', `${head('How often should I water basil?','Community discussion · Home gardening','<a class="btn ghost small" href="community.html">← Back to community</a>')}<section class="thread">
+<div class="card-row"><b>Amal</b><span class="muted small">2 hours ago · <a href="#" onclick="toast('Post reported')">${t('report')} ⋯</a></span></div>
+<p>My basil is growing indoors. Looking for advice about a watering routine. The pot has drainage holes and gets morning light.</p>
+<div class="card-row"><span class="muted small">♡ 8 likes</span><span class="muted small">3 replies</span></div></section>
+<section class="thread expert">
+<div class="card-row"><b>Sample Expert A</b><span class="pill">✓ ${t('expert')}</span></div>
+<p>Check the growing medium and local conditions before deciding on a routine. Watering needs can vary with container size, light, temperature and airflow. Avoid relying on a fixed schedule without checking the plant and soil.</p>
+<div class="source">✓ Expert response · Reviewed guidance</div>
+<div class="muted small" style="margin-top:8px">Source: Expert-verified plant care knowledge base</div></section>
+<section class="thread"><b>Layla</b>
+<p>Checking the soil first has helped me avoid overwatering.</p><span class="muted small">♡ 2 likes</span></section>
+<section class="card">
+<h3>Add a reply</h3>
+<form onsubmit="return demoSubmit(event,'Reply posted in prototype')">
+<div class="field"><textarea required placeholder="Write a thoughtful reply…"></textarea></div><button>${t('send')}</button></form></section>`);
+</script>
+</template>
+
+<!-- ===== APP STYLES ===== -->
+<script type="text/plain" id="app-css">
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --olive: #556837;
+  --lime: #96BA50;
+  --sage: #F7FAF7;
+  --white: #fff;
+  --ink: #1E2418;
+  --muted: #68715f;
+  --line: #dfe5d9;
+  --success: #2E7D32;
+  --warning: #8A5A00;
+  --error: #B3261E;
+  --info: #1F5F8B;
+  --shadow: 0 12px 34px rgba(30, 36, 24, .08)
+}
+
+* {
+  box-sizing: border-box
+}
+
+body {
+  margin: 0;
+  background: #f4f6f1;
+  color: var(--ink);
+  font-family: Inter, Cairo, sans-serif;
+  font-size: 15px
+}
+
+body[dir=rtl] {
+  font-family: Cairo, Inter, sans-serif
+}
+
+a {
+  color: inherit;
+  text-decoration: none
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit
+}
+
+button,
+.btn {
+  border: 0;
+  border-radius: 12px;
+  background: var(--olive);
+  color: white;
+  padding: 12px 17px;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px
+}
+
+button:hover,
+.btn:hover {
+  filter: brightness(.94)
+}
+
+.btn.secondary,
+button.secondary {
+  background: #eef2e8;
+  color: var(--olive);
+  border: 1px solid #cbd5bf
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--olive);
+  border: 1px solid var(--olive)
+}
+
+.btn.small {
+  min-height: 36px;
+  padding: 8px 12px;
+  font-size: 13px
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: auto;
+  padding: 24px
+}
+
+.topbar {
+  height: 76px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(24px, calc((100% - 1180px)/2));
+  position: sticky;
+  top: 0;
+  z-index: 5
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  color: var(--olive);
+  font-size: 22px
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--olive);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 21px
+}
+
+.nav {
+  display: flex;
+  gap: 5px;
+  align-items: center
+}
+
+.nav a {
+  padding: 11px 13px;
+  border-radius: 10px;
+  color: #56604e;
+  font-size: 14px
+}
+
+.nav a.active,
+.nav a:hover {
+  background: var(--sage);
+  color: var(--olive)
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e8efd9;
+  color: var(--olive);
+  display: grid;
+  place-items: center;
+  font-weight: 700
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px
+}
+
+.main {
+  min-width: 0
+}
+
+.sidebar {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  height: max-content;
+  position: sticky;
+  top: 98px
+}
+
+.side-link {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  color: #4d5845
+}
+
+.side-link.active,
+.side-link:hover {
+  background: var(--sage);
+  color: var(--olive)
+}
+
+.side-icon {
+  width: 25px;
+  text-align: center
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 14px 0 22px
+}
+
+.eyebrow {
+  font-size: 12px;
+  color: var(--olive);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 1.25;
+  color: var(--olive);
+  margin: 6px 0
+}
+
+h2 {
+  font-size: 21px;
+  margin: 0 0 14px;
+  color: var(--olive)
+}
+
+h3 {
+  font-size: 16px;
+  margin: 0 0 8px
+}
+
+.muted {
+  color: var(--muted)
+}
+
+.small {
+  font-size: 12px
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 19px;
+  box-shadow: 0 3px 12px rgba(30, 36, 24, .025)
+}
+
+.grid {
+  display: grid;
+  gap: 16px
+}
+
+.grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+}
+
+.grid.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+}
+
+.grid.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+}
+
+.hero {
+  background: var(--olive);
+  color: white;
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  overflow: hidden
+}
+
+.hero h1 {
+  color: white;
+  font-size: 32px
+}
+
+.hero p {
+  color: #e8eedf;
+  max-width: 560px;
+  line-height: 1.7
+}
+
+.hero-art {
+  font-size: 92px;
+  opacity: .9
+}
+
+.metric {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--olive)
+}
+
+.metric-label {
+  font-size: 13px;
+  color: var(--muted)
+}
+
+.weather {
+  display: flex;
+  justify-content: space-between;
+  align-items: center
+}
+
+.weather-temp {
+  font-size: 32px;
+  font-weight: 700
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #edf4e2;
+  color: #35451e;
+  font-size: 12px;
+  font-weight: 700
+}
+
+.pill.warn {
+  background: #fff3d9;
+  color: #805300
+}
+
+.pill.error {
+  background: #ffebe9;
+  color: #a12821
+}
+
+.pill.info {
+  background: #e9f3fa;
+  color: #1F5F8B
+}
+
+.crop-art {
+  height: 118px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #e8efdc, #c8d8a8);
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+  margin-bottom: 13px
+}
+
+.crop-art.tomato {
+  background: linear-gradient(145deg, #f8e8dc, #e8b29b)
+}
+
+.crop-art.mango {
+  background: linear-gradient(145deg, #fff0c9, #e7bf58)
+}
+
+.crop-art.fig {
+  background: linear-gradient(145deg, #eee4f3, #c8a5d2)
+}
+
+.crop-art.mint {
+  background: linear-gradient(145deg, #e1f0dc, #9fc79a)
+}
+
+.card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 16px 0
+}
+
+.bar {
+  height: 9px;
+  background: #e9eee3;
+  border-radius: 10px;
+  overflow: hidden
+}
+
+.bar span {
+  height: 100%;
+  display: block;
+  background: var(--lime);
+  border-radius: 10px
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  margin: 12px 0
+}
+
+.month {
+  height: 32px;
+  border-radius: 5px;
+  background: #edf0e9;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  color: #66705d
+}
+
+.month.plant {
+  background: #96BA50;
+  color: #1E2418
+}
+
+.month.harvest {
+  background: #556837;
+  color: white
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  margin: 13px 0
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4d5845
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid #d7dfd0;
+  border-radius: 10px;
+  padding: 12px;
+  background: #fff;
+  min-height: 46px;
+  color: var(--ink)
+}
+
+.field textarea {
+  min-height: 110px;
+  resize: vertical
+}
+
+.form-card {
+  max-width: 520px;
+  margin: 34px auto
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 24px
+}
+
+.auth-brand .brand {
+  justify-content: center
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 800px
+}
+
+.bubble {
+  padding: 14px 16px;
+  border-radius: 15px;
+  background: #f0f3ec;
+  max-width: 80%;
+  line-height: 1.6
+}
+
+.bubble.user {
+  align-self: flex-end;
+  background: var(--olive);
+  color: white
+}
+
+.bubble.bot {
+  align-self: flex-start
+}
+
+.source {
+  font-size: 12px;
+  color: var(--success);
+  font-weight: 700;
+  margin-top: 8px
+}
+
+.chat-compose {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px
+}
+
+.chat-compose input {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px
+}
+
+.map-canvas {
+  height: 400px;
+  border-radius: 16px;
+  background-color: #e9eee2;
+  background-image: linear-gradient(35deg, transparent 47%, #d4ddca 48%, #d4ddca 51%, transparent 52%), linear-gradient(120deg, transparent 45%, #d4ddca 46%, #d4ddca 49%, transparent 50%);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line)
+}
+
+.map-canvas:before {
+  content: "";
+  position: absolute;
+  inset: 25% 18%;
+  border-radius: 50%;
+  background: #d5e2c5;
+  border: 2px dashed #9aaf7e
+}
+
+.map-pin {
+  position: absolute;
+  background: white;
+  border: 2px solid var(--olive);
+  padding: 7px 9px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  font-size: 12px
+}
+
+.pin-nursery {
+  top: 24%;
+  left: 20%
+}
+
+.pin-store {
+  top: 60%;
+  left: 68%;
+  border-color: #1F5F8B
+}
+
+.pin-event {
+  top: 38%;
+  left: 48%;
+  border-color: #8A5A00
+}
+
+.pin-user {
+  top: 50%;
+  left: 44%;
+  border-radius: 50%;
+  background: var(--olive);
+  color: white
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 12px 0
+}
+
+.legend span:before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--olive);
+  margin-inline-end: 6px
+}
+
+.thread {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 12px
+}
+
+.expert {
+  border: 2px solid var(--olive);
+  background: #fbfcf9
+}
+
+.toggle {
+  appearance: none;
+  width: 42px;
+  height: 24px;
+  background: #cbd3c4;
+  border-radius: 30px;
+  position: relative;
+  cursor: pointer;
+  vertical-align: middle
+}
+
+.toggle:checked {
+  background: var(--olive)
+}
+
+.toggle:before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  top: 3px;
+  left: 3px;
+  border-radius: 50%;
+  background: white;
+  transition: .2s
+}
+
+.toggle:checked:before {
+  left: 21px
+}
+
+.week {
+  display: flex;
+  gap: 8px
+}
+
+.day {
+  flex: 1;
+  text-align: center;
+  padding: 10px 3px;
+  border-radius: 10px;
+  background: var(--sage);
+  font-size: 12px
+}
+
+.day.done {
+  background: var(--olive);
+  color: white
+}
+
+.day.recovered {
+  border: 2px dashed var(--olive);
+  color: var(--olive);
+  background: white
+}
+
+.badge-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #e9f0df;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  margin-bottom: 8px
+}
+
+.badge-icon.locked {
+  background: #f0f1ee;
+  filter: grayscale(1);
+  opacity: .6
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px
+}
+
+.table th {
+  background: var(--olive);
+  color: white;
+  text-align: start;
+  padding: 12px
+}
+
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line)
+}
+
+.table tr:nth-child(even) {
+  background: var(--sage)
+}
+
+.footer {
+  padding: 30px 24px;
+  text-align: center;
+  color: #7a8372;
+  font-size: 12px
+}
+
+.mobile-nav {
+  display: none
+}
+
+.notice {
+  background: #eef4e8;
+  border: 1px solid #d8e4cb;
+  border-radius: 12px;
+  padding: 13px;
+  color: #43552a;
+  font-size: 13px;
+  line-height: 1.6
+}
+
+.danger {
+  color: var(--error)
+}
+
+.empty {
+  padding: 35px;
+  text-align: center;
+  color: var(--muted)
+}
+
+@media(max-width:900px) {
+  .nav {
+    display: none
+  }
+
+  .layout {
+    grid-template-columns: 1fr
+  }
+
+  .sidebar {
+    display: none
+  }
+
+  .grid.four {
+    grid-template-columns: repeat(2, 1fr)
+  }
+
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid var(--line);
+    justify-content: space-around;
+    padding: 8px 3px;
+    z-index: 8
+  }
+
+  .mobile-nav a {
+    font-size: 11px;
+    text-align: center;
+    color: #64705a;
+    padding: 5px
+  }
+
+  .wrap {
+    padding: 17px 14px 85px
+  }
+
+  .topbar {
+    padding: 0 15px
+  }
+
+  .grid.three {
+    grid-template-columns: repeat(2, 1fr)
+  }
+}
+
+@media(max-width:560px) {
+  .grid.two,
+  .grid.three {
+    grid-template-columns: 1fr
+  }
+
+  .hero {
+    padding: 22px
+  }
+
+  .hero-art {
+    font-size: 60px
+  }
+
+  .page-head {
+    align-items: flex-start;
+    flex-direction: column
+  }
+
+  h1 {
+    font-size: 25px
+  }
+
+  .grid.four {
+    gap: 10px
+  }
+
+  .card {
+    padding: 15px
+  }
+
+  .table {
+    font-size: 11px
+  }
+
+  .table td,
+  .table th {
+    padding: 8px
+  }
+}
+</script>
+
+<!-- ===== APP SCRIPT ===== -->
+<script type="text/plain" id="app-js">
+const dict = {
+  en: {
+    home: "Home",
+    crops: "Crop calendar",
+    ask: "Ask Ghars",
+    map: "Explore map",
+    community: "Community",
+    garden: "My Garden",
+    settings: "Settings",
+    logout: "Log out",
+    good: "Good morning",
+    region: "Eastern Province · approximate area",
+    weather: "Today's weather",
+    plant: "Plant now in your region",
+    see: "See all",
+    streak: "7-day streak",
+    event: "Nearby event",
+    log: "Log activity",
+    verified: "Verified",
+    review: "Not yet reviewed",
+    calendar: "Seasonal crop calendar",
+    planting: "Planting",
+    harvest: "Harvest",
+    source: "Source",
+    search: "Search",
+    all: "All types",
+    nursery: "Nursery",
+    store: "Store",
+    events: "Event",
+    radius: "Search radius",
+    expert: "Certified Expert",
+    send: "Send",
+    placeholder: "Ask a planting or plant-care question…",
+    gardenTitle: "My Garden",
+    privacy: "Privacy & my data",
+    profile: "Profile details",
+    posts: "Garden progress posts",
+    area: "Approximate area",
+    save: "Save changes",
+    email: "Email address",
+    password: "Password",
+    name: "Full name",
+    signin: "Sign in",
+    signup: "Create account",
+    create: "Create your account",
+    welcome: "Grow with knowledge. Grow with Ghars.",
+    regionPick: "Choose your region",
+    language: "Language",
+    thread: "Community thread",
+    post: "Share an update",
+    submit: "Publish post",
+    admin: "Administration",
+    pending: "Pending review",
+    approve: "Approve",
+    reject: "Reject",
+    users: "Accounts",
+    experts: "Experts",
+    listings: "Listings & events",
+    report: "Report",
+    private: "Private",
+    public: "Public",
+    settingsTitle: "Settings",
+    privacyTitle: "Privacy and control",
+    activity: "Log garden activity",
+    type: "Activity type",
+    notes: "Notes",
+    date: "Date",
+    cancel: "Cancel",
+    done: "Save activity",
+    recover: "Recover missed day",
+    badges: "Badges",
+    progress: "Progress to next badge",
+    help: "Answers are based only on content reviewed by Certified Experts.",
+    unknown: "I couldn't find an expert-reviewed answer for that yet. You can ask the community instead.",
+    communityAsk: "Ask the community",
+    loginPrompt: "Welcome back",
+    noAccount: "New to Ghars?",
+    haveAccount: "Already have an account?",
+    forgot: "Forgot password?",
+    policy: "Privacy policy version 1.0 accepted on 28 Nov 2026"
+  },
+  ar: {
+    home: "الرئيسية",
+    crops: "تقويم المحاصيل",
+    ask: "اسأل غرس",
+    map: "استكشف الخريطة",
+    community: "المجتمع",
+    garden: "حديقتي",
+    settings: "الإعدادات",
+    logout: "تسجيل الخروج",
+    good: "صباح الخير",
+    region: "المنطقة الشرقية · موقع تقريبي",
+    weather: "طقس اليوم",
+    plant: "ازرع الآن في منطقتك",
+    see: "عرض الكل",
+    streak: "سلسلة ٧ أيام",
+    event: "فعالية قريبة",
+    log: "سجّل نشاطًا",
+    verified: "موثّق",
+    review: "لم تتم مراجعته",
+    calendar: "تقويم المحاصيل الموسمية",
+    planting: "الزراعة",
+    harvest: "الحصاد",
+    source: "المصدر",
+    search: "بحث",
+    all: "كل الأنواع",
+    nursery: "مشتل",
+    store: "متجر",
+    events: "فعالية",
+    radius: "نطاق البحث",
+    expert: "خبير معتمد",
+    send: "إرسال",
+    placeholder: "اسأل عن الزراعة أو العناية بالنبات…",
+    gardenTitle: "حديقتي",
+    privacy: "الخصوصية وبياناتي",
+    profile: "تفاصيل الملف الشخصي",
+    posts: "منشورات تقدم الحديقة",
+    area: "الموقع التقريبي",
+    save: "حفظ التغييرات",
+    email: "البريد الإلكتروني",
+    password: "كلمة المرور",
+    name: "الاسم الكامل",
+    signin: "تسجيل الدخول",
+    signup: "إنشاء حساب",
+    create: "أنشئ حسابك",
+    welcome: "ازرع بالمعرفة. ازرع مع غرس.",
+    regionPick: "اختر منطقتك",
+    language: "اللغة",
+    thread: "موضوع مجتمعي",
+    post: "شارك تحديثًا",
+    submit: "نشر المنشور",
+    admin: "لوحة الإدارة",
+    pending: "بانتظار المراجعة",
+    approve: "موافقة",
+    reject: "رفض",
+    users: "الحسابات",
+    experts: "الخبراء",
+    listings: "القوائم والفعاليات",
+    report: "إبلاغ",
+    private: "خاص",
+    public: "عام",
+    settingsTitle: "الإعدادات",
+    privacyTitle: "الخصوصية والتحكم",
+    activity: "تسجيل نشاط الحديقة",
+    type: "نوع النشاط",
+    notes: "ملاحظات",
+    date: "التاريخ",
+    cancel: "إلغاء",
+    done: "حفظ النشاط",
+    recover: "استعادة يوم فائت",
+    badges: "الشارات",
+    progress: "التقدم نحو الشارة التالية",
+    help: "تعتمد الإجابات فقط على محتوى راجعه خبراء معتمدون.",
+    unknown: "لم أعثر على إجابة راجعها الخبراء لهذا السؤال حتى الآن. يمكنك طرحه على المجتمع.",
+    communityAsk: "اسأل المجتمع",
+    loginPrompt: "مرحبًا بعودتك",
+    noAccount: "جديد في غرس؟",
+    haveAccount: "لديك حساب بالفعل؟",
+    forgot: "هل نسيت كلمة المرور؟",
+    policy: "إصدار سياسة الخصوصية 1.0 · تمت الموافقة في ٢٨ نوفمبر ٢٠٢٦"
+  }
+};
+
+function lang() {
+  return window.LANG
+}
+
+function t(k) {
+  return (dict[lang()] || dict.en)[k] || k
+}
+
+function setLang(v) {
+  parent.postMessage({
+    lang: v
+  }, '*')
+}
+
+function shell(active, content) {
+  let l = lang(),
+    rtl = l === 'ar';
+  document.documentElement.lang = l;
+  document.body.dir = rtl ? 'rtl' : 'ltr';
+  let links = [
+    ['home', 'index.html', '⌂'],
+    ['crops', 'crops.html', '♧'],
+    ['ask', 'ask.html', '✦'],
+    ['map', 'map.html', '⌖'],
+    ['community', 'community.html', '☷'],
+    ['garden', 'garden.html', '♧']
+  ];
+  let nav = links.map(([k, u, i]) => `<a class="${active===k?'active':''}" href="${u}">${i} ${t(k)}</a>`).join('');
+  document.body.innerHTML = `<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">غ</span><span>Ghars <small style="font-size:12px;color:#879477">· غرس</small></span></a><nav class="nav">${nav}</nav>
+<div class="top-actions"><button class="secondary small" onclick="setLang('${rtl?'en':'ar'}')">${rtl?'EN':'عربي'}</button><a class="avatar" href="settings.html">N</a></div></header>
+<div class="wrap">
+<div class="layout"><main class="main">${content}</main><aside class="sidebar">
+<div class="brand" style="font-size:18px;margin-bottom:16px"><span class="brand-mark">غ</span> Ghars</div>${links.map(([k,u,i])=>`<a class="side-link ${active===k?'active':''}" href="${u}"><span class="side-icon">${i}</span>${t(k)}</a>`).join('')}<div class="divider"></div><a class="side-link" href="settings.html">⚙ ${t('settings')}</a><a class="side-link" href="privacy.html">◈ ${t('privacy')}</a><a class="side-link" href="admin.html">▦ ${t('admin')}</a></aside></div></div><nav class="mobile-nav">${links.map(([k,u,i])=>`<a href="${u}">
+<div style="font-size:19px">${i}</div>${t(k)}</a>`).join('')}</nav><footer class="footer">Ghars · غرس · A public-service gardening community aligned with Saudi Green Initiative</footer>`
+}
+
+function head(title, sub, action = '') {
+  return `<div class="page-head">
+<div>
+<div class="eyebrow">GHARS · غرس</div>
+<h1>${title}</h1>${sub?`<div class="muted">${sub}</div>`:''}</div>${action}</div>`
+}
+
+function toast(msg) {
+  let n = document.createElement('div');
+  n.textContent = msg;
+  n.style = 'position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#1E2418;color:white;padding:13px 20px;border-radius:12px;z-index:20;box-shadow:0 8px 24px #0002';
+  document.body.append(n);
+  setTimeout(() => n.remove(), 2200)
+}
+
+function logActivity() {
+  go('log.html')
+}
+
+function demoSubmit(e, msg) {
+  e.preventDefault();
+  toast(msg || 'Saved in this prototype');
+  return false
+}
+</script>
+<script type="text/plain" id="boot-js">
+function go(u) {
+  parent.postMessage({
+    go: u
+  }, '*')
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (a) {
+    e.preventDefault();
+    const u = a.getAttribute('href');
+    if (u != '#') go(u);
+    return
+  }
+  const x = e.target.closest('button'),
+    f = x && x.form;
+  if (f && x.type == 'submit') {
+    e.preventDefault();
+    if (f.reportValidity()) {
+      f.onsubmit({
+        preventDefault() {}
+      });
+      if (/Signed in|Account created/.test(f.getAttribute('onsubmit'))) setTimeout(() => go('index.html'), 700)
+    }
+  }
+});
+</script>
+
+<!-- ===== SHOWCASE SCRIPT ===== -->
+<script>
+const read = id => document.getElementById(id).textContent;
+const D = {
+  css: read("app-css"),
+  app: read("app-js"),
+  boot: read("boot-js"),
+  pages: {}
+};
+document.querySelectorAll("template[data-page]").forEach(t => D.pages[t.dataset.page] = t.innerHTML);
+const N = {
+  "index": ["Home", "الرئيسية"],
+  "login": ["Sign in", "تسجيل الدخول"],
+  "signup": ["Sign up", "حساب جديد"],
+  "crops": ["Crops", "المحاصيل"],
+  "crop-detail": ["Crop details", "تفاصيل المحصول"],
+  "ask": ["Ask Ghars", "اسأل غرس"],
+  "map": ["Map", "الخريطة"],
+  "community": ["Community", "المجتمع"],
+  "thread": ["Thread", "موضوع"],
+  "new-post": ["New post", "منشور جديد"],
+  "garden": ["My Garden", "حديقتي"],
+  "log": ["Log activity", "سجّل نشاطًا"],
+  "settings": ["Settings", "الإعدادات"],
+  "profile": ["Profile", "الملف"],
+  "privacy": ["Privacy", "الخصوصية"],
+  "admin": ["Admin", "الإدارة"]
+};
+let L = "en";
+const initialParams = new URLSearchParams(window.location.search);
+let cur = initialParams.get("page")
+  ? `${initialParams.get("page")}.html${initialParams.has("crop") ? `?crop=${encodeURIComponent(initialParams.get("crop"))}` : ""}`
+  : "index.html";
+const $ = s => document.querySelector(s);
+
+function show(u) {
+  document.getElementById("nojs")?.remove();
+  const [n, q] = u.split("?");
+  if (!D.pages[n]) return;
+  cur = u;
+  const S = "<scr" + "ipt>",
+    E = "</scr" + "ipt>";
+  $("#f").srcdoc = `<!doctype html><html lang="${L}" dir="${L=="ar"?"rtl":"ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${D.css}</style>${S}window.LANG="${L}";window.QUERY="${q?"?"+q.replace(/[^\w=&-]/g,""):""}";${D.boot}\n${D.app}${E}</head><body dir="${L=="ar"?"rtl":"ltr"}">${D.pages[n]}</body></html>`;
+  document.querySelectorAll("#chips button").forEach(x => x.setAttribute("aria-current", x.dataset.p == n))
+}
+
+function draw() {
+  const i = L == "ar" ? 1 : 0;
+  document.documentElement.lang = L;
+  document.documentElement.dir = i ? "rtl" : "ltr";
+  $("#lang").textContent = i ? "English" : "العربية";
+  document.querySelectorAll("[data-en]").forEach(e => e.textContent = e.dataset[L]);
+  $("#chips").innerHTML = Object.keys(N).map(k => `<button data-p="${k}.html">${N[k][i]}</button>`).join("");
+  show(cur)
+}
+$("#chips").onclick = e => {
+  const p = e.target.dataset.p;
+  if (p) show(p)
+};
+$("#lang").onclick = () => {
+  L = L == "en" ? "ar" : "en";
+  draw()
+};
+addEventListener("message", e => {
+  if (e.source !== $("#f").contentWindow) return;
+  const m = e.data || {};
+  if (m.go) show(m.go);
+  if (m.lang) {
+    L = m.lang == "ar" ? "ar" : "en";
+    draw()
+  }
+});
+draw();
+</script>
+</body></html>
